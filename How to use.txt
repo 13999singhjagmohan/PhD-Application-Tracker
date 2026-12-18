@@ -1,0 +1,73 @@
+PhD Tracker - offline app for Windows
+
+Start
+  Double-click "PhD Tracker.vbs" (or the PhD Tracker icon on the desktop). Nothing needs to be
+  installed and no internet is used. Tick "Start with Windows" at the bottom of the window so the
+  reminders run every time the laptop starts.
+
+The list
+  Single click an email address to open your mail app, or a link to open it in the browser.
+  Double-click a row to edit the application (or press Enter).
+  Click the arrow in the Documents box to see the full list of documents for that application.
+  Tick a document there when it is ready; it saves at once.
+  Press the + button at the bottom of that list to add a special document for that application.
+  Press the orange "+ Language test" button there to name the test this application wants,
+  for example IELTS or TOEFL. It then shows as "Language certificate (IELTS)".
+  Click the arrow in the Status box to change the status straight from the list.
+  Right-click a row for: Edit, Move up, Move down, Move to top, Move to bottom, Mark follow-up sent,
+  Set status, and Delete this application.
+  The Up and Down buttons (or Alt+Up / Alt+Down) move the selected application, so you can keep
+  the list in your own order of priority. "Arrange list once by..." sorts the whole list one time
+  by deadline, status, next follow-up or university; after that you can move rows freely again.
+  The cyan "Show documents required" button at the bottom opens a pane under the list with the
+  documents, links and all notes of the selected application. Press it again to hide the pane.
+  Next to your own list is "Asked for in the advert": the documents the advert itself asks for.
+  Autofill fills it, or press "Read the documents from the advert link" for an application you
+  already saved. Tick each one when it is prepared.
+  Two sort buttons sit under the Search row. "By status" puts submitted applications first, then
+  planning, interview, offer, rejected and withdrawn (each group by deadline). "By deadline" puts
+  the nearest upcoming deadline on top, then later ones, then deadlines that have already passed.
+  New applications are added at the bottom until you sort; edits keep their place.
+  Column widths can be dragged wider; every heading is always shown in full.
+
+Status colours
+  Planning = yellow, Submitted = light green, Interview = orange, Offer = blue,
+  Rejected = red, Withdrawn = grey.
+
+Autofill from the advert link
+  In the add or edit window, paste the advert link at the top and press "Autofill from link".
+  The app reads the page itself (no AI service, no account) and fills the empty boxes:
+  professor, email, position, university, institute, country, deadline, program type,
+  documents and "How to apply" (email to the professor, online portal, or graduate school).
+  It never overwrites what you already typed. It needs internet only at that moment.
+  Some job sites build their pages with scripts, and then little can be read. Always check
+  the filled boxes against the advert before saving.
+
+Adding or editing an application
+  Fill in professor, email, position, advert link, university, institution, country, PhD program
+  type and deadline. Each section (position, documents, application email, follow-up 1,
+  follow-up 2) has its own notes box, plus general notes at the end.
+  The documents list starts with the usual items (CV, motivation letter, transcripts, degree
+  certificates, reference letters, research proposal, language certificate). Add or remove items
+  to match each position.
+
+Follow-up reminders
+  Follow-up 1 is due 10 days after the deadline, follow-up 2 is due 20 days after it.
+  From the due date on, the app plays a ring and shows a Windows notification every 2 hours until
+  you mark that follow-up as sent.
+  2 days before a follow-up date the whole row blinks yellow. On the follow-up date (and after,
+  until you mark it sent) the row blinks red and the date is shown in bold red.
+  Deadline box: blinks violet when the deadline is within the next 2 days, and dark orange when
+  it is 3 to 7 days away.
+  Applications with status Offer, Rejected or Withdrawn stop ringing.
+  It rings only between the hours set at the bottom of the window (8:00 to 22:00 by default).
+
+Closing
+  Closing the window keeps the app running in the system tray (bottom right, near the clock),
+  so reminders still ring. To quit fully, right-click the tray icon and choose Exit.
+  Reminders only work while the app is running.
+
+Your data
+  Everything is saved in applications.json in this folder. applications.json.bak holds the
+  previous save. Copy this folder to back it up. "Export to CSV" saves a file you can open in Excel.
+  To use another ring sound, replace ring.wav with any .wav file of the same name.

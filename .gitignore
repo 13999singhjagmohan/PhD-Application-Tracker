@@ -1,0 +1,6 @@
+# personal data created by the app at runtime
+applications.json
+applications.json.bak
+applications*.json
+settings.json
+*.csv
