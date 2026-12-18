@@ -65,6 +65,8 @@ right-click the tray icon and choose Exit to close it fully.
 - **Up / Down** (or Alt+Up / Alt+Down) moves an application to set your own priority.
 - **By status** sorts submitted first, then planning. **By deadline** puts the nearest deadline
   first.
+- Drag a column edge or the line between rows to resize them. The app remembers your sizes.
+  Right-click a column title to reset them.
 - Use **Search** and the filter box to find applications or show only follow-ups that are due.
 
 ### Documents pane

@@ -778,7 +778,7 @@ $grid = New-Object System.Windows.Forms.DataGridView
 $grid.Dock = 'Fill'; $grid.ReadOnly = $true; $grid.AllowUserToAddRows = $false; $grid.AllowUserToDeleteRows = $false
 $grid.SelectionMode = 'FullRowSelect'; $grid.MultiSelect = $false; $grid.RowHeadersVisible = $false
 $grid.AutoSizeColumnsMode = 'Fill'; $grid.BackgroundColor = 'White'; $grid.BorderStyle = 'None'
-$grid.ColumnHeadersDefaultCellStyle.Font = $Bold; $grid.AllowUserToResizeRows = $false
+$grid.ColumnHeadersDefaultCellStyle.Font = $Bold; $grid.AllowUserToResizeRows = $true; $grid.AllowUserToResizeColumns = $true
 $grid.RowTemplate.Height = (S 30)
 $grid.DefaultCellStyle.SelectionBackColor = (RGB 40 90 150)
 $cols = @(('#', 28), ('Professor', 110), ('Email', 120), ('Position', 130), ('Advert link', 110), ('University', 115), ('Institution', 100), ('Country', 75), ('Program type', 100), ('Deadline', 82), ('Follow-up 1', 140), ('Follow-up 2', 140), ('Documents', 95), ('Status', 75), ('How to apply', 95))
@@ -1337,6 +1337,44 @@ $Main.Add_FormClosing({
 })
 $Main.Add_Shown({
     & $placeLegend
+    Apply-GridLayout
+})
+
+# column widths and row height: the default fills the window; once the user drags a column or a row,
+# those sizes are kept (settings.json) until "Reset column widths and row height" is chosen
+$script:LayoutReady = $false
+function Apply-GridLayout {
+    $script:LayoutReady = $false
+    $grid.AutoSizeColumnsMode = 'Fill'; $grid.PerformLayout()
+    $w = @($grid.Columns | ForEach-Object { $_.Width })
+    $saved = @(([string]$script:Settings.colWidths) -split ',' | Where-Object { $_ -match '^\d+$' } | ForEach-Object { [int]$_ })
+    if ($saved.Count -eq $grid.Columns.Count) { $w = $saved }
+    $grid.AutoSizeColumnsMode = 'None'
+    for ($n = 0; $n -lt $grid.Columns.Count; $n++) { $grid.Columns[$n].Width = [Math]::Max($grid.Columns[$n].MinimumWidth, $w[$n]) }
+    $rh = [int]$script:Settings.rowHeight; if ($rh -lt (S 20)) { $rh = (S 30) }
+    $grid.RowTemplate.Height = $rh
+    foreach ($r in $grid.Rows) { $r.Height = $rh }
+    $script:LayoutReady = $true
+}
+$grid.Add_ColumnWidthChanged({
+    if (-not $script:LayoutReady) { return }
+    $script:Settings.colWidths = (@($grid.Columns | ForEach-Object { $_.Width }) -join ','); Save-Settings
+})
+$grid.Add_RowHeightChanged({
+    param($sender, $e)
+    if (-not $script:LayoutReady -or $script:Filling) { return }
+    $script:LayoutReady = $false
+    $rh = $e.Row.Height; $grid.RowTemplate.Height = $rh
+    foreach ($r in $grid.Rows) { if ($r.Height -ne $rh) { $r.Height = $rh } }
+    $script:Settings.rowHeight = $rh; Save-Settings
+    $script:LayoutReady = $true
+})
+$headMenu = New-Object System.Windows.Forms.ContextMenuStrip
+$hmReset = $headMenu.Items.Add('Reset column widths and row height')
+$hmReset.Add_Click({ $script:Settings.colWidths = ''; $script:Settings.rowHeight = 0; Save-Settings; Apply-GridLayout })
+$grid.Add_ColumnHeaderMouseClick({
+    param($sender, $e)
+    if ($e.Button -eq 'Right') { $headMenu.Show($grid, $grid.PointToClient([System.Windows.Forms.Cursor]::Position)) }
 })
 
 # blinking: rows with a follow-up due flash red, deadlines in the next 2 days flash violet

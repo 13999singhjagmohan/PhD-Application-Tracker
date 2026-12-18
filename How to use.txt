@@ -11,6 +11,9 @@ The list
   Click the arrow in the Documents box to see the full list of documents for that application.
   Tick a document there when it is ready; it saves at once.
   Press the + button at the bottom of that list to add a special document for that application.
+  Drag the edge of a column title to make it wider or narrower, and drag the line between two
+  rows to make all rows taller or shorter. The app remembers your sizes. Right-click a column
+  title and choose "Reset column widths and row height" to go back to the standard view.
   Press the orange "+ Language test" button there to name the test this application wants,
   for example IELTS or TOEFL. It then shows as "Language certificate (IELTS)".
   Click the arrow in the Status box to change the status straight from the list.
